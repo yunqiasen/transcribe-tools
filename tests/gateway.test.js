@@ -252,3 +252,85 @@ test('bcut-transcribe returns optimized verbose_json using native bcut utterance
   assert.equal(payload.segments[0].end, 3.4);
   assert.equal(payload.segments[0].text, '我们用派森写代码');
 });
+
+test('gateway forwards fetchImpl and signal into the AI subtitle review chain', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => {
+    throw new Error('global fetch must not be called when fetchImpl is injected');
+  };
+
+  const aiCalls = [];
+  const fetchImpl = async (url, init = {}) => {
+    aiCalls.push({
+      url: String(url),
+      auth: init.headers?.Authorization || '',
+      model: JSON.parse(init.body).model,
+      signal: init.signal,
+    });
+    return Response.json({
+      choices: [
+        {
+          finish_reason: 'stop',
+          message: {
+            content: JSON.stringify({
+              reviewedIds: [1],
+              suggestions: [
+                {
+                  id: 1,
+                  before: '我们用派森写代码',
+                  after: '我们用Python写代码',
+                  reason: '专有名词纠错',
+                  confidence: 'high',
+                },
+              ],
+              ruleReviews: [],
+            }),
+          },
+        },
+      ],
+    });
+  };
+
+  const controller = new AbortController();
+  const providers = createStubProviders();
+  const gateway = new TranscribeGateway({
+    providers,
+    fetchImpl,
+    optimizeDefaults: {
+      enabled: true,
+      mode: 'ai',
+      domain: 'tech',
+      aiConfig: {
+        baseUrl: 'http://127.0.0.1:3425/v1',
+        apiKey: 'sk-ai-test',
+        model: 'gpt-4o-mini',
+      },
+    },
+  });
+
+  try {
+    const result = await gateway.transcribe({
+      model: 'bcut-transcribe',
+      audioBuffer: Buffer.from('audio'),
+      filename: 'test.mp3',
+      responseFormat: 'srt',
+      signal: controller.signal,
+    });
+
+    assert.equal(aiCalls.length, 1);
+    assert.equal(aiCalls[0].url, 'http://127.0.0.1:3425/v1/chat/completions');
+    assert.equal(aiCalls[0].auth, 'Bearer sk-ai-test');
+    assert.equal(aiCalls[0].model, 'gpt-4o-mini');
+    assert.ok(aiCalls[0].signal, 'AI review must receive a combined abort signal');
+
+    controller.abort();
+    assert.equal(aiCalls[0].signal.aborted, true, 'AI review must be cancellable through the parent signal');
+
+    assert.equal(result.optimizeStatus, 'ai_completed');
+    assert.equal(result.optimizeReason, null);
+    assert.match(result.body, /我们用Python写代码/);
+    assert.match(result.body, /00:00:01,000 --> 00:00:03,400/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
