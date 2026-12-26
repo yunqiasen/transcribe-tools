@@ -1,0 +1,417 @@
+[
+  {
+    "from": "\\bcloud[ \\t]?code\\b",
+    "to": "Claude Code",
+    "reason": "产品名称",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\bclaud[ \\t]?code\\b",
+    "to": "Claude Code",
+    "reason": "产品名称",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\b[Ll]uncheon\\b",
+    "to": "LangChain",
+    "reason": "ASR 谐音：LangChain",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "\\bland[ \\t]+chain\\b",
+    "to": "LangChain",
+    "reason": "ASR 谐音：LangChain（实测必剪）",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\blunchain\\b",
+    "to": "langchain",
+    "reason": "ASR 谐音：langchain（实测必剪）",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\bline[ \\t]+graph\\b",
+    "to": "LangGraph",
+    "reason": "ASR 谐音：LangGraph（实测必剪）",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "\\bopen[ \\t]+line\\b",
+    "to": "openai",
+    "reason": "ASR 谐音：openai（实测必剪）",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "\\bto[ \\t]+message\\b",
+    "to": "ToolMessage",
+    "reason": "ASR 漏听 tool（实测必剪）",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "\\bmemory[ \\t]+saver\\b",
+    "to": "MemorySaver",
+    "reason": "ASR 拆词（实测必剪）",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "((?:实力|水平|质量|成绩|表现|规模|业绩|堪称|可谓)[ \\t]*)首去一直",
+    "to": "$1首屈一指",
+    "reason": "明确评价搭配中的近音成语，不跨元首、自首等正常词组替换",
+    "regex": true,
+    "domain": "general"
+  },
+  {
+    "from": "出学者",
+    "to": "初学者",
+    "reason": "同音字（实测必剪）",
+    "domain": "general"
+  },
+  {
+    "from": "\\b[Ll]antern\\b",
+    "to": "LangChain",
+    "reason": "ASR 谐音：LangChain",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "\\b蓝[犬卷]\\b",
+    "to": "LangChain",
+    "reason": "ASR 谐音：LangChain",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "\\blang[ \\t]+chain\\b",
+    "to": "LangChain",
+    "reason": "ASR 拆词：LangChain",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\blang[ \\t]+graph\\b",
+    "to": "LangGraph",
+    "reason": "ASR 拆词：LangGraph",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\bland[ \\t]*GRAPH\\b",
+    "to": "LangGraph",
+    "reason": "ASR 谐音：LangGraph",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\bLAN[ \\t]*GRAPH\\b",
+    "to": "LangGraph",
+    "reason": "ASR 谐音：LangGraph",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\bopen[ \\t]*EI\\b",
+    "to": "OpenAI",
+    "reason": "ASR 谐音：OpenAI",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\bopen[ \\t]*Email\\b",
+    "to": "OpenAI",
+    "reason": "ASR 谐音：OpenAI",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "\\bopen[ \\t]+AI(?![_A-Z])\\b",
+    "to": "OpenAI",
+    "reason": "大小写规范",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\b[Aa][ \\t]*memory[ \\t]*[Ss]erver\\b",
+    "to": "MemorySaver",
+    "reason": "LangChain 组件名",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "\\bMemory[ \\t]+Server\\b",
+    "to": "MemorySaver",
+    "reason": "LangChain 组件名",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "\\bamneserver\\b",
+    "to": "MemorySaver",
+    "reason": "LangChain 组件名",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\bAMM[ \\t]*Server\\b",
+    "to": "MemorySaver",
+    "reason": "LangChain 组件名",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\b[Ss]harepoint\\b",
+    "to": "checkpointer",
+    "reason": "LangChain 组件名",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "\\bcheck[ \\t]*point(?!er)\\b",
+    "to": "checkpointer",
+    "reason": "LangChain 组件名",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "\\bwrong[ \\t]*time\\b",
+    "to": "runtime",
+    "reason": "ASR 谐音：runtime",
+    "regex": true,
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "拖[ \\t]*run[ \\t]*time",
+    "to": "ToolRuntime",
+    "reason": "ASR 谐音：ToolRuntime",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\bconfict\\b",
+    "to": "config",
+    "reason": "拼写错误",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\bcontext[ \\t]+schemer\\b",
+    "to": "context_schema",
+    "reason": "ASR 谐音：context_schema",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\bstate[ \\t]+schemer\\b",
+    "to": "state_schema",
+    "reason": "ASR 谐音：state_schema",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "绘画",
+    "to": "会话",
+    "reason": "同音字：session/conversation",
+    "contextual": true,
+    "domain": "general"
+  },
+  {
+    "from": "源数据",
+    "to": "元数据",
+    "reason": "同音字：metadata",
+    "contextual": true,
+    "domain": "general"
+  },
+  {
+    "from": "本科",
+    "to": "本课",
+    "reason": "同音字：this lesson",
+    "contextual": true,
+    "domain": "general"
+  },
+  {
+    "from": "事例",
+    "to": "示例",
+    "reason": "同音字：example",
+    "contextual": true,
+    "domain": "general"
+  },
+  {
+    "from": "编成语言(?=(?:的)?(?:结构|语法|开发|入门))",
+    "to": "编程语言",
+    "reason": "编程搭配的近音候选，结合本条与邻文复核，不作强制替换",
+    "regex": true,
+    "contextual": true,
+    "domain": "tech"
+  },
+  {
+    "from": "中间键",
+    "to": "中间件",
+    "reason": "同音字：middleware",
+    "contextual": true,
+    "domain": "tech"
+  },
+  {
+    "from": "大约模型",
+    "to": "大模型",
+    "reason": "同音字：LLM",
+    "contextual": true,
+    "domain": "tech"
+  },
+  {
+    "from": "名字空间",
+    "to": "命名空间",
+    "reason": "同音字：namespace",
+    "contextual": true,
+    "domain": "tech"
+  },
+  {
+    "from": "流逝",
+    "to": "流式",
+    "reason": "同音字：streaming",
+    "contextual": true,
+    "domain": "general"
+  },
+  {
+    "from": "约着",
+    "to": "约定",
+    "reason": "同音字：convention",
+    "contextual": true,
+    "domain": "general"
+  },
+  {
+    "from": "第(.)科",
+    "to": "第$1课",
+    "reason": "同音字：课程序号",
+    "regex": true,
+    "domain": "general",
+    "contextual": true
+  },
+  {
+    "from": "user underscore ",
+    "to": "user_",
+    "reason": "代码命名：snake_case",
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": " underscore ",
+    "to": "_",
+    "reason": "代码命名：下划线",
+    "domain": "tech",
+    "contextual": true
+  },
+  {
+    "from": "([a-zA-Z_]+)[ \\t]*点[ \\t]*([a-z_]+)",
+    "to": "$1.$2",
+    "reason": "代码命名：中文顿号转点号（后缀本身可能也被听错，需确认）",
+    "regex": true,
+    "contextual": true,
+    "domain": "tech"
+  },
+  {
+    "from": "\\bOpenAI_API_KEY\\b",
+    "to": "OPENAI_API_KEY",
+    "reason": "环境变量全大写",
+    "domain": "tech",
+    "regex": true,
+    "caseSensitive": true
+  },
+  {
+    "from": "\\bOpenai_api_key\\b",
+    "to": "OPENAI_API_KEY",
+    "reason": "环境变量全大写",
+    "domain": "tech",
+    "regex": true,
+    "caseSensitive": true
+  },
+  {
+    "from": "(\\bpip3?[ \\t]+install[ \\t]+(?:[A-Za-z0-9_][A-Za-z0-9_.-]*[ \\t]+)*)LangChain(?=$|[ \\t，。;])",
+    "to": "$1langchain",
+    "reason": "pip 包名小写",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "(\\bpip3?[ \\t]+install[ \\t]+(?:[A-Za-z0-9_][A-Za-z0-9_.-]*[ \\t]+)*)OpenAI(?=$|[ \\t，。;])",
+    "to": "$1openai",
+    "reason": "pip 包名小写",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "(\\bpip3?[ \\t]+install[ \\t]+(?:[A-Za-z0-9_][A-Za-z0-9_.-]*[ \\t]+)*)LangGraph(?=$|[ \\t，。;])",
+    "to": "$1langgraph",
+    "reason": "pip 包名小写",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "(状态(?:管理)?(?:用|使用)[ \\t]+)use[ \\t]+state\\b",
+    "to": "$1useState",
+    "reason": "状态API明确语境",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "(副作用(?:用|使用)[ \\t]+)use[ \\t]+effect\\b",
+    "to": "$1useEffect",
+    "reason": "副作用API明确语境",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "(配置文件(?:名称)?(?:是|叫)[ \\t]*)ts[ \\t]+config[ \\t]*(?:点|dot)[ \\t]*json\\b",
+    "to": "$1tsconfig.json",
+    "reason": "完整文件名与后缀",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "(配置文件(?:名称)?(?:是|叫)[ \\t]*)deployment[ \\t]*(?:点|dot)[ \\t]*yaml\\b",
+    "to": "$1deployment.yaml",
+    "reason": "完整文件名与后缀",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "(环境变量(?:叫|是|拼作)[ \\t]*)OPENAI[ \\t]*(?:下划线|underscore)[ \\t]*API[ \\t]*(?:下划线|underscore)[ \\t]*KEY\\b",
+    "to": "$1OPENAI_API_KEY",
+    "reason": "完整环境变量",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "(函数名(?:是|叫)[ \\t]*)create[ \\t]*(?:下划线|underscore)[ \\t]*agent\\b",
+    "to": "$1create_agent",
+    "reason": "完整函数名",
+    "regex": true,
+    "domain": "tech"
+  },
+  {
+    "from": "(参数(?:名)?(?:为|是)[ \\t]*)user[ \\t]*(?:下划线|underscore)[ \\t]*id\\b",
+    "to": "$1user_id",
+    "reason": "完整参数名",
+    "regex": true,
+    "domain": "tech"
+  }
+]

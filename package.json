@@ -1,0 +1,49 @@
+{
+  "name": "transcribe-tools",
+  "version": "0.1.0",
+  "description": "Magpie ASR provider plugin and local OpenAI-compatible HTTP gateway with hybrid timeline alignment and subtitle optimization",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./server": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "src",
+    "vendor",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "asr",
+    "transcription",
+    "subtitle",
+    "opencode",
+    "opencode-plugin"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yunqiasen/transcribe-tools.git"
+  },
+  "magpie": {
+    "name": "Transcribe Tools",
+    "summary": {
+      "zh": "多渠道语音转文字（MiniMax / 千问 / 必剪）供应商插件：混合时间轴对齐 + 规则与 AI 字幕优化。",
+      "en": "Multi-channel speech-to-text (MiniMax / Qwen / Bcut) provider plugin with hybrid timeline alignment and rule + AI subtitle optimization."
+    },
+    "maxConcurrency": 4
+  },
+  "scripts": {
+    "start": "node ./src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
